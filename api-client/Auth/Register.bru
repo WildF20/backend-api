@@ -1,0 +1,25 @@
+meta {
+  name: Register
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://{{Url}}/api/register
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "name": "wildan febrian",
+      "username": "wildf20",
+      "email": "wildanfebrian9@gmail.com",
+      "password": "dev123"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

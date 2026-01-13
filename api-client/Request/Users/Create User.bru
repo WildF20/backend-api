@@ -1,0 +1,29 @@
+meta {
+  name: Create User
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://{{Url}}/api/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{Token}}
+}
+
+body:json {
+  {
+      "name": "Arjad",
+      "username": "arjad",
+      "email": "arjad@santrikoding.com",
+      "password": "password"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

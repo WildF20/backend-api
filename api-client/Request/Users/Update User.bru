@@ -1,0 +1,29 @@
+meta {
+  name: Update User
+  type: http
+  seq: 2
+}
+
+put {
+  url: http://{{Url}}/api/users/1
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{Token}}
+}
+
+body:json {
+  {
+      "name": "Wildan Febrian",
+      "username": "wildf20",
+      "email": "wildanfebrian9@gmail.com",
+      "password": "dev123"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

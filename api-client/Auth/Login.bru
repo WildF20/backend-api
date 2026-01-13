@@ -1,0 +1,31 @@
+meta {
+  name: Login
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://{{Url}}/api/login
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "username": "wildf20",
+      "password": "dev123"
+  }
+}
+
+script:post-response {
+  function onResponse(res) {
+    let jsonData = res.getBody();
+    bru.setEnvVar("Token", jsonData.data.token); 
+  }
+  onResponse(res);
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
